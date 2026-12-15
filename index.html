@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Arrival — an AI supply-chain investment research model</title>
+<meta name="description" content="A research model that traces how AI compute demand flows to company profits, and compares portfolio allocations by time-to-target instead of end wealth.">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121922; --panel2:#0e141d; --line:#223041;
+    --text:#e8eef4; --muted:#9db2c5; --accent:#57c7ff; --accent2:#ffb454;
+    --good:#5fd68a; --warn:#ffd166;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;line-height:1.6}
+  a{color:var(--accent)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 64px}
+  header{padding:56px 0 8px}
+  .kicker{color:var(--accent);letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+  h1{font-size:42px;line-height:1.15;margin:10px 0 12px}
+  h2{font-size:24px;margin:40px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  h3{font-size:17px;margin:22px 0 6px}
+  p{color:var(--text)}
+  .muted{color:var(--muted)}
+  .lead{font-size:18px;color:var(--muted);max-width:760px}
+  .stats{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 4px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:150px}
+  .stat b{display:block;font-size:22px;color:var(--accent)}
+  .stat span{font-size:12px;color:var(--muted)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+  .plans{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  button.plan{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}
+  button.plan[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+  canvas{width:100%;height:auto;display:block}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600}
+  tr.adopted td{color:var(--accent);font-weight:600}
+  .caveat{border-left:3px solid var(--warn);background:#171c14;padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .step{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .step b{color:var(--accent2)}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+  input[type=range]{width:100%}
+  .val{color:var(--accent);font-weight:600}
+  .runbtn{background:var(--accent);color:#06222f;border:0;border-radius:8px;padding:10px 22px;font-size:15px;font-weight:700;cursor:pointer;margin-top:14px}
+  footer{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+  .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted);margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Merry Shipmas · Open build</div>
+  <h1>First Arrival</h1>
+  <p class="lead">A research model that traces how AI compute demand flows through semiconductors, optics, memory and data-center equipment into company profits — then compares portfolio allocations by <b>how soon</b> they can reach a target, not by how much they end with.</p>
+  <div class="stats">
+    <div class="stat"><b>1,266</b><span>allocations compared</span></div>
+    <div class="stat"><b>12,288</b><span>simulated 10-year paths per allocation</span></div>
+    <div class="stat"><b>19</b><span>companies in the profit chain</span></div>
+    <div class="stat"><b>3</b><span>independent AI lineages: design, audit, final check</span></div>
+  </div>
+</header>
+
+<h2>Explore the result</h2>
+<p>Every allocation was run through the same Monte Carlo engine. An allocation first had to pass a <b>ruin gate</b>: the probability of net assets ever falling below 50% of cumulative contributions had to stay at or under 10%. Survivors were compared on their <b>first-arrival distribution</b> — the share of paths that reach the inflation-adjusted target by each year — and any allocation beaten at every year by another was dropped (first-order stochastic dominance). Seven allocations survived. Pick up to three with full year-by-year curves to compare them.</p>
+<div class="panel">
+  <div class="plans" id="planButtons"></div>
+  <canvas id="cdfChart" width="920" height="420" aria-label="First-arrival cumulative distribution chart"></canvas>
+  <p class="muted" style="font-size:13px">Share of simulated paths that have reached the target at least once, by year. The early-arrival end (NVDA 60 / SNDK 40) leads every year up to year 7; the Fujikura-heavy end only catches up in years 9–10 — which is exactly why neither dominates the other.</p>
+</div>
+<table id="frontierTable">
+  <thead><tr><th>Allocation</th><th>Ruin probability</th><th>Arrival by year 5</th><th>Arrival by year 10</th><th>Speed score Jλ</th></tr></thead>
+  <tbody></tbody>
+</table>
+<div class="caveat"><b>Read these numbers with their caveat.</b> A full audit after adoption found two places where the engine differed from the design: arrival timing carried an implicit weighting the design never set, and the starting-price decomposition was not implemented as designed. Until both are rebuilt and the sweep is re-run, every absolute probability and the ranking inside this frontier carry a basis caveat. The adopted allocation also sits close to its gate: ruin 9.20% on the base seeds, 9.67% on fresh seeds, against a 10% limit. That thin margin is shown wherever the result is presented — including here.</div>
+
+<h2>Try the core idea</h2>
+<p>The engine above is a research system with company-level profit generators. This toy is deliberately simpler — a single random-walk portfolio with yearly contributions — so you can feel what a first-arrival distribution is: run it, and watch how the arrival curve moves when growth, volatility, or the target changes. It is an illustration of the concept, not the research engine.</p>
+<div class="panel">
+  <label>Expected yearly growth <span class="val" id="driftVal"></span></label>
+  <input type="range" id="drift" min="0" max="30" value="12">
+  <label>Yearly volatility <span class="val" id="volVal"></span></label>
+  <input type="range" id="vol" min="5" max="60" value="28">
+  <label>Target: assets reach <span class="val" id="targetVal"></span> of everything paid in</label>
+  <input type="range" id="target" min="120" max="400" value="200">
+  <button class="runbtn" id="runSim">Run 2,000 paths</button>
+  <canvas id="simChart" width="920" height="360" style="margin-top:16px" aria-label="Toy simulation arrival chart"></canvas>
+  <p class="muted" id="simOut" style="font-size:14px"></p>
+</div>
+
+<h2>How it works</h2>
+<div class="steps">
+  <div class="step"><b>1 · Profit chain</b><p class="muted">Start from primary sources — filings, exchange disclosures, official statements — and trace "end demand → compute providers → capex → components". When a young cloud builder paused construction, its own statement plus its customer's contract terms (visible in SEC filings) showed the cause was financing, not demand. The blast radius is completely different.</p></div>
+  <div class="step"><b>2 · Profit generators</b><p class="muted">Each company's earnings path is built from volume, price, share and cost, starting from 15 quarters of reported operating profit. Price moves are split into earnings level × valuation multiple, taking care not to double-count growth already priced in.</p></div>
+  <div class="step"><b>3 · ASI scenarios</b><p class="muted">ASI is defined operationally: the marginal cost of extra inference falls below its marginal value. Arrival itself is a premise of the study, not a probability to discount; what varies is when markets price it in, when it reaches each company's profits, and whether a company gains or is made obsolete.</p></div>
+  <div class="step"><b>4 · Monte Carlo</b><p class="muted">12,288 ten-year paths per allocation, common random numbers across allocations, after-tax realisable net assets checked at each year end against an inflation-adjusted target, with a lock-in rule that moves the balance to safe assets on first arrival.</p></div>
+  <div class="step"><b>5 · Selection</b><p class="muted">Ruin gate first. Then eligibility and credence screening — always before dominance, because removing an ineligible plan afterwards cannot resurrect an eligible plan it knocked out. Then first-order stochastic dominance on the arrival distribution, and a speed score for what remains.</p></div>
+  <div class="step"><b>6 · Independent audit</b><p class="muted">Design, audit and final confirmation are done by separate AI lineages, and audit output itself is checked against source material before it counts — the first post-adoption audit report turned out to be fabricated on cross-checking, and was discarded. Reproducibility, design fidelity and evidence are verified as three separate questions.</p></div>
+</div>
+
+<h2>What the audit changed</h2>
+<p>Before adoption, an adversarial audit killed the original scoring rule: it had been grading allocations on end-of-period wealth even though the design moves the balance to safety at first arrival — grading a race by where runners stand after they have stopped. A growth overlay that risked double-counting expected growth was switched off for all adoption decisions. After adoption, the full audit found the two engine defects described in the caveat above, plus eight near-gate allocations that had never been re-screened on fresh seeds. The repair plan is staged into the next periodic review; until the rebuild and re-run land, the numbers on this page are the adoption-time record, labelled as such.</p>
+<p><span class="tag">Not investment advice</span><span class="tag">Personal research project</span><span class="tag">No personal holdings, amounts or targets disclosed</span></p>
+
+<footer>
+  First Arrival — an AI supply-chain investment research model. Built for Merry Shipmas (NERDCONF). Company names and allocations appear as research examples. This page is a methodology publication, not investment advice or a recommendation.
+</footer>
+</div>
+<script>
+var PLANS = [
+  {name:"NVDA 60 / SNDK 40", ruin:9.20, se:0.26, y5:19.36, y10:93.13, j:0.3563, adopted:true,
+   cdf:[0.0,0.1,1.2,6.6,19.4,38.3,57.8,74.1,86.1,93.1], color:"#57c7ff"},
+  {name:"NVDA 60 / Kioxia 40", ruin:8.08, se:0.25, y5:18.23, y10:93.19, j:0.3543,
+   cdf:[0.0,0.1,1.0,5.8,18.2,37.1,57.7,74.6,86.1,93.2], color:"#ffb454"},
+  {name:"NVDA 60 / Fujikura 20 / SNDK 20", ruin:8.27, se:0.25, y5:17.77, y10:93.54, j:0.3538},
+  {name:"NVDA 60 / Fujikura 20 / Kioxia 20", ruin:7.71, se:0.24, y5:17.17, y10:93.75, j:0.3531},
+  {name:"NVDA 60 / Fujikura 40", ruin:8.20, se:0.25, y5:16.59, y10:94.04, j:0.3529},
+  {name:"NVDA 40 / Fujikura 60", ruin:7.04, se:0.23, y5:14.32, y10:94.31, j:0.3484},
+  {name:"NVDA 20 / Fujikura 80", ruin:6.91, se:0.23, y5:12.81, y10:94.47, j:0.3450,
+   cdf:[0.0,0.0,0.5,3.1,12.8,31.7,53.5,73.0,87.1,94.5], color:"#5fd68a"}
+];
+var selected = {0:true, 1:false, 2:false};
+var btnBox = document.getElementById("planButtons");
+PLANS.forEach(function(p, i){
+  if(!p.cdf) return;
+  var b = document.createElement("button");
+  b.className = "plan"; b.textContent = p.name;
+  b.setAttribute("aria-pressed", selected[i] ? "true" : "false");
+  b.onclick = function(){
+    selected[i] = !selected[i];
+    b.setAttribute("aria-pressed", selected[i] ? "true" : "false");
+    drawCDF();
+  };
+  btnBox.appendChild(b);
+});
+var tbody = document.querySelector("#frontierTable tbody");
+PLANS.forEach(function(p){
+  var tr = document.createElement("tr");
+  if(p.adopted) tr.className = "adopted";
+  tr.innerHTML = "<td>" + p.name + (p.adopted ? " · adopted" : "") + "</td><td>" +
+    p.ruin.toFixed(2) + "% (±" + p.se.toFixed(2) + ")</td><td>" + p.y5.toFixed(2) +
+    "%</td><td>" + p.y10.toFixed(2) + "%</td><td>" + p.j.toFixed(4) + "</td>";
+  tbody.appendChild(tr);
+});
+function axes(ctx, W, H, pad){
+  ctx.strokeStyle = "#223041"; ctx.fillStyle = "#9db2c5"; ctx.font = "12px sans-serif";
+  ctx.beginPath();
+  for(var g = 0; g <= 100; g += 25){
+    var y = H - pad - (H - 2 * pad) * g / 100;
+    ctx.moveTo(pad, y); ctx.lineTo(W - pad, y);
+    ctx.fillText(g + "%", 8, y + 4);
+  }
+  for(var yr = 1; yr <= 10; yr++){
+    var x = pad + (W - 2 * pad) * (yr - 1) / 9;
+    ctx.fillText("Y" + yr, x - 8, H - 8);
+  }
+  ctx.stroke();
+}
+function drawCDF(){
+  var c = document.getElementById("cdfChart"), ctx = c.getContext("2d");
+  var W = c.width, H = c.height, pad = 44;
+  ctx.clearRect(0, 0, W, H); axes(ctx, W, H, pad);
+  var ly = 18;
+  PLANS.forEach(function(p, i){
+    if(!p.cdf || !selected[i]) return;
+    ctx.strokeStyle = p.color; ctx.lineWidth = 2.5; ctx.beginPath();
+    p.cdf.forEach(function(v, k){
+      var x = pad + (W - 2 * pad) * k / 9;
+      var y = H - pad - (H - 2 * pad) * v / 100;
+      if(k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    ctx.fillStyle = p.color; ctx.font = "13px sans-serif";
+    ctx.fillText("■ " + p.name, pad + 6, ly); ly += 18;
+  });
+}
+drawCDF();
+
+function gauss(){
+  var u = 0, v = 0;
+  while(u === 0) u = Math.random();
+  while(v === 0) v = Math.random();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+function bindVal(id, valId, fmt){
+  var el = document.getElementById(id), out = document.getElementById(valId);
+  var show = function(){ out.textContent = fmt(parseFloat(el.value)); };
+  el.addEventListener("input", show); show();
+  return el;
+}
+var driftEl = bindVal("drift", "driftVal", function(x){ return x.toFixed(0) + "% / year"; });
+var volEl = bindVal("vol", "volVal", function(x){ return x.toFixed(0) + "% / year"; });
+var targetEl = bindVal("target", "targetVal", function(x){ return (x / 100).toFixed(2) + "×"; });
+document.getElementById("runSim").onclick = function(){
+  var mu = parseFloat(driftEl.value) / 100;
+  var sg = parseFloat(volEl.value) / 100;
+  var tgt = parseFloat(targetEl.value) / 100;
+  var N = 2000, years = 10, contrib = 0.12;
+  var arrived = [0,0,0,0,0,0,0,0,0,0], ruined = 0;
+  for(var n = 0; n < N; n++){
+    var wealth = 1.0, paid = 1.0, hit = -1, ruin = false;
+    for(var t = 0; t < years; t++){
+      wealth = wealth * Math.exp((mu - sg * sg / 2) + sg * gauss()) + contrib;
+      paid += contrib;
+      if(wealth < 0.5 * paid) ruin = true;
+      if(hit < 0 && wealth >= tgt * paid) hit = t;
+    }
+    if(ruin) ruined++;
+    if(hit >= 0) for(var k = hit; k < years; k++) arrived[k]++;
+  }
+  var cdf = arrived.map(function(x){ return 100 * x / N; });
+  var c = document.getElementById("simChart"), ctx = c.getContext("2d");
+  var W = c.width, H = c.height, pad = 44;
+  ctx.clearRect(0, 0, W, H); axes(ctx, W, H, pad);
+  ctx.strokeStyle = "#57c7ff"; ctx.lineWidth = 2.5; ctx.beginPath();
+  cdf.forEach(function(v, k){
+    var x = pad + (W - 2 * pad) * k / 9;
+    var y = H - pad - (H - 2 * pad) * v / 100;
+    if(k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  document.getElementById("simOut").textContent =
+    "Arrival by year 5: " + cdf[4].toFixed(1) + "% · by year 10: " + cdf[9].toFixed(1) +
+    "% · paths that ever fell below half of what was paid in: " + (100 * ruined / N).toFixed(1) +
+    "%. Same settings, different luck — the curve, not any single path, is the object of comparison.";
+};
+document.getElementById("runSim").click();
+</script>
+</body>
+</html>
