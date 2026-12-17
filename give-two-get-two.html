@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Give Two, Get Two · Merry Shipmas</title>
+<style>
+*{box-sizing:border-box}
+:root{--pine:#17493e;--green:#17654f;--red:#b83835;--line:#dbe2db;--muted:#566d65}
+body{margin:auto;padding:0 24px 20px;max-width:1120px;background:#f9f8f2;color:var(--pine);font:15px/1.45 system-ui,sans-serif}
+header,nav,.row,button,label,footer,.timer,.group,.brand{display:flex;align-items:center;gap:9px}
+.row,footer,header{justify-content:space-between}
+header{position:relative;height:155px;align-items:flex-start;padding-top:26px;isolation:isolate}
+.brand{font-size:13px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+h1{font:bold clamp(42px,5vw,64px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:9px 0}
+em{color:var(--red)}
+.land{position:absolute;bottom:0;right:1%;width:44%;z-index:-1}
+nav{border:1px solid var(--line);background:white;border-radius:30px;padding:3px;gap:2px}
+button{justify-content:center;border:0;background:transparent;border-radius:9px;cursor:pointer;font:inherit;color:var(--green);font-size:14px;font-weight:650;min-height:38px;padding:0 13px;gap:7px}
+nav button{border-radius:24px;font-size:13px;min-height:30px}
+button:hover{background:#eef4ed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d59930;outline-offset:2px}
+[aria-pressed=true],.primary{background:var(--green);color:white}
+[aria-pressed=true]:hover,.primary:hover{background:#104a3c}
+main{display:grid;grid-template-columns:1fr 1fr;gap:18px;grid-template-rows:auto 1fr}
+section{background:white;padding:21px 23px;border-radius:18px;border:1px solid var(--line);box-shadow:0 3px 8px #243a2906;min-width:0}
+h2{display:flex;gap:10px;align-items:center;font-size:20px;letter-spacing:-.035em;margin:0;line-height:1.25}
+i{display:inline-flex;flex-shrink:0}
+i svg{width:1.22em;height:1.22em}
+h2 i{color:var(--red)}
+.copy{border:1px solid #b8cec3;white-space:nowrap}
+button:disabled{color:#6b7e76;border-color:var(--line);background:#f7f9f7;cursor:default}
+label{font-size:14px;font-weight:650;margin:15px 0 6px}
+input,textarea{border:1px solid #ccd7d1;border-radius:9px;padding:11px 13px;font:inherit;width:100%;color:inherit;display:block;background:white}
+::placeholder{color:#72817c;opacity:1}
+textarea{height:68px;resize:vertical;min-height:62px}
+.link{position:relative}
+.link i{position:absolute;left:13px;top:14px;color:var(--muted)}
+#url{padding-left:40px}
+#err{color:var(--red);font-size:14px}
+#url[aria-invalid=true]{border-color:var(--red)}
+.preview{white-space:pre-wrap;overflow-wrap:anywhere;color:#354e46;background:#f7f8f4;margin-top:15px;padding:14px 16px;border-radius:10px;line-height:1.55;max-height:205px;overflow:auto}
+#post{color:var(--green);font-weight:600}
+#note{grid-column:2;grid-row:1/3}
+.timer{border-radius:12px;background:#eaf5ef;padding:12px 14px;margin-top:16px;gap:12px}
+.timer>svg{width:44px;transform:rotate(-90deg)}
+#clock{font-size:31px;line-height:1;font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+#start{margin-left:auto;white-space:nowrap;padding:0 16px;height:41px}
+#rewind{padding:0;width:38px;background:white;border:1px solid #cddfd5}
+#rewind:hover{border-color:var(--green)}
+#note label i{color:var(--green);font-size:16px}
+#note label:nth-of-type(2) i{color:#b16a0b}
+#note label:nth-of-type(3) i{color:var(--red)}
+#clear{margin:8px 0 -9px auto;padding:0 4px;color:var(--muted)}
+#response{display:flex;flex-direction:column}
+#empty{margin:auto;text-align:center;color:var(--muted);padding:12px 0 4px;font-size:14px}
+#empty svg{display:block;margin:0 auto 9px}
+#gate{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:24px}
+.group{gap:5px;font-weight:600;font-size:14px}
+.group span{margin-right:5px}
+.group label{margin:0;padding:4px;cursor:pointer}
+[type=checkbox]{width:23px;height:23px;appearance:none;margin:0;padding:0;border-radius:6px;border:2px solid #94b2a5;cursor:pointer;display:grid;place-items:center}
+[type=checkbox]:checked{background:var(--green);border-color:var(--green)}
+:checked:after{content:"";width:5px;height:11px;border:solid white;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.done span{color:var(--green);text-decoration:line-through}
+#gate.complete{background:#eaf5ef}
+footer{margin:9px 5px;color:var(--muted);font-size:13px}
+footer div{display:flex;gap:6px;align-items:center}
+#reset{color:var(--red);padding:0 4px;white-space:nowrap}
+#status:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--pine);color:white;padding:10px 18px;border-radius:12px;box-shadow:0 4px 12px #0002;text-align:center}
+dialog{border:1px solid var(--line);border-radius:14px;width:min(90%,480px);color:inherit}
+dialog textarea{height:180px;margin:12px 0}
+@media(max-width:970px){
+body{padding-inline:15px}
+section{padding:17px}
+main{gap:12px}
+h2{font-size:18px}
+#gate{flex-wrap:wrap}
+#gate h2{width:100%}
+.land{width:41%}
+}
+@media(min-width:761px) and (max-height:840px){
+header{height:120px;padding-top:14px}
+h1{font-size:clamp(40px,4.6vw,54px)}
+.land{max-width:365px;right:9%}
+main{gap:12px}
+section,#gate{padding-block:14px}
+label{margin-top:10px}
+textarea{min-height:54px;height:58px}
+.timer,.preview{margin-top:10px;padding-block:9px}
+.preview{max-height:150px}
+footer{margin-block:4px}
+}
+@media(max-width:880px){
+#start{padding:0 10px}
+.timer{gap:7px;padding-inline:9px}
+.timer>svg{width:32px}
+#clock{font-size:25px}
+.copy{font-size:13px;padding-inline:8px}
+}
+@media(max-width:760px){
+body{max-width:560px}
+header{height:148px;padding-top:16px}
+.brand{font-size:11px;letter-spacing:1px}
+h1{font-size:clamp(32px,10vw,44px);max-width:5em;line-height:1}
+.land{width:49%;right:0}
+nav button{padding:0 9px}
+main{display:flex;flex-direction:column}
+input,textarea{font-size:16px}
+.group{width:100%}
+.group span{margin-right:auto}
+.group label{padding:7px}
+[type=checkbox]{width:26px;height:26px}
+footer{align-items:flex-start}
+footer div{padding-top:9px}
+.timer{gap:8px;padding:11px 9px}
+.timer>svg{width:34px}
+#clock{font-size:25px}
+#start{padding:0 11px}
+.copy{padding:0 10px}
+}
+@media(max-width:390px){
+body{padding-inline:10px}
+section{padding:14px}
+h2{font-size:16px;gap:6px}
+.copy{font-size:13px;padding:0 8px}
+.timer>svg,.copy i{display:none}
+#start{padding:0 9px}
+}
+</style>
+
+<header>
+ <div>
+  <div class="brand">
+   <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+    <path d="M15 10C-7 4 13-5 15 10C17-5 37 4 15 10" stroke="#bb3c38" stroke-width="3" fill="none"/>
+    <rect x="4" y="11" width="22" height="17" rx="2" fill="#17654f"/>
+    <rect x="2" y="9" width="26" height="6" rx="2" fill="#328065"/>
+    <path fill="#da5043" d="M12 9h6v19h-6z"/>
+   </svg>
+   Merry Shipmas
+  </div>
+  <h1>Give Two, <em>Get Two</em></h1>
+ </div>
+
+ <nav>
+  <button lang="en">EN</button>
+  <button lang="ja">日本語</button>
+ </nav>
+
+ <svg class="land" viewBox="0 0 480 145" aria-hidden="true">
+  <defs>
+   <g id="tree">
+    <path fill="#7d5640" d="M-3 0v-15h6V0"/>
+    <path fill="currentColor" d="M0-88l-15 34 7-2-13 25 9-2-15 25Q0-2 27-8L12-33l9 2L8-56l7 2z"/>
+    <path fill="white" d="M0-88l-9 20 6-3 4 4 3-5 5 4zM-8-56l-8 15 8-6 5 3 4-8-10 3zM12-33l8 14-7-5-7 3-4-8 11 3z"/>
+   </g>
+   <path id="star" fill="#db9b32" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9"/>
+  </defs>
+  <path fill="#e2ede5" d="M0 145Q89 80 220 105T480 108V145"/>
+  <g color="#8ab4a2">
+   <use href="#tree" transform="translate(94 128) scale(.6)"/>
+   <use href="#tree" transform="translate(142 127) scale(.88)"/>
+   <use href="#tree" transform="translate(362 123) scale(.8)"/>
+   <use href="#tree" transform="translate(441 139) scale(.6)"/>
+  </g>
+  <path fill="white" d="M10 145Q95 103 218 120T469 131V145"/>
+  <path d="M312 62V39h16v30" fill="#803d33"/>
+  <path d="M319 29c-3-13-30-2-27-19" fill="none" stroke="#dae5dd" stroke-width="8" stroke-linecap="round"/>
+  <path fill="#a92e2d" d="M259 55h54l38 32v43h-92z"/>
+  <path fill="#de5543" d="M220 130V85l37-35 39 35v45z"/>
+  <path fill="#29574b" d="M257 50h60l41 39h-63z"/>
+  <path d="M213 90l44-42 41 39h59l-40-39h-60" stroke="white" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path fill="#205143" d="M249 130V96h19v34z"/>
+  <g fill="#ffca65" stroke="#fff2d4" stroke-width="3">
+   <circle cx="257" cy="75" r="7"/>
+   <path d="M229 97h12v15h-12zM276 97h12v15h-12zM310 99h23v15h-23zM321 99v15"/>
+  </g>
+  <g color="#23624f">
+   <use href="#tree" transform="translate(188 134) scale(1.24)"/>
+   <use href="#tree" transform="translate(390 135) scale(1.08)"/>
+  </g>
+  <g color="#398265">
+   <use href="#tree" transform="translate(215 140) scale(.72)"/>
+   <use href="#tree" transform="translate(355 142) scale(.56)"/>
+  </g>
+  <path fill="#edf4ee" d="M0 145Q126 126 207 134T370 126Q435 123 480 145"/>
+  <use href="#star" x="188" y="22"/>
+  <use href="#star" x="111" y="55"/>
+  <use href="#star" x="359" y="26"/>
+  <path stroke="#ffeea2" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 14" d="M166 85q23 14 44-3M371 91q19 13 38 0"/>
+ </svg>
+</header>
+
+<main>
+ <section>
+  <div class="row">
+   <h2><i data-icon="mail"></i><span data-t="request"></span></h2>
+   <button class="copy" id="copyRequest">
+    <i data-icon="copy"></i><span data-t="copyRequest"></span>
+   </button>
+  </div>
+  <label for="url" data-t="link"></label>
+  <div class="link">
+   <i data-icon="link"></i>
+   <input id="url" type="url" placeholder="https://…" autocomplete="off"
+          spellcheck="false" aria-describedby="err">
+  </div>
+  <div id="err" role="status"></div>
+  <div class="preview" id="message"><span id="invite"></span><span id="post"></span></div>
+ </section>
+
+ <section id="note">
+  <div class="row">
+   <h2><i data-icon="pencil"></i><span data-t="note"></span></h2>
+   <button class="copy" id="copyNote">
+    <i data-icon="copy"></i><span data-t="copyNote"></span>
+   </button>
+  </div>
+
+  <div class="timer">
+   <svg viewBox="0 0 44 44" fill="none" stroke-width="5" aria-hidden="true">
+    <circle cx="22" cy="22" r="18" stroke="#c7ded3"/>
+    <circle id="ring" cx="22" cy="22" r="18" stroke="#237859"
+            pathLength="1" stroke-dasharray="1" stroke-linecap="round"/>
+   </svg>
+   <b id="clock" role="timer">00:45</b>
+   <button id="start" class="primary"><i></i><span></span></button>
+   <button id="rewind"><i data-icon="reset"></i></button>
+  </div>
+
+  <label for="worked">
+   <i data-icon="check"></i><span data-t="worked"></span>
+  </label>
+  <textarea id="worked"></textarea>
+
+  <label for="snag">
+   <i data-icon="flag"></i><span data-t="snag"></span>
+  </label>
+  <textarea id="snag"></textarea>
+
+  <label for="fix">
+   <i data-icon="bulb"></i><span data-t="fix"></span>
+  </label>
+  <textarea id="fix"></textarea>
+
+  <button id="clear" data-t="clear"></button>
+ </section>
+
+ <section id="response">
+  <div class="row">
+   <h2><i data-icon="chat"></i><span data-t="reply"></span></h2>
+   <button class="copy" id="copyReply">
+    <i data-icon="copy"></i><span data-t="copyReply"></span>
+   </button>
+  </div>
+
+  <div id="empty">
+   <svg width="110" height="58" viewBox="0 0 110 58" aria-hidden="true">
+    <path d="M3 41Q23 59 38 40C51 22 17 24 29 41Q42 57 66 31"
+          fill="none" stroke="#77a896" stroke-width="2" stroke-dasharray="4 4"/>
+    <path fill="#c1e3d4" stroke="#246850" stroke-width="2"
+          stroke-linejoin="round" d="M55 19L105 4 88 46 76 34 65 39 67 27z"/>
+    <path fill="white" stroke="#246850" stroke-width="2"
+          stroke-linejoin="round" d="M65 39l2-12 38-23-32 27z"/>
+    <use href="#star" x="41" y="13"/>
+    <use href="#star" x="101" y="46"/>
+   </svg>
+   <span data-t="empty"></span>
+  </div>
+
+  <div id="reply" class="preview" hidden></div>
+ </section>
+
+ <section id="gate">
+  <h2><i data-icon="tasks"></i><span data-t="gate"></span></h2>
+ </section>
+</main>
+
+<footer>
+ <div><i data-icon="lock"></i><span id="storage"></span></div>
+ <button id="reset">
+  <i data-icon="reset"></i><span data-t="reset"></span>
+ </button>
+</footer>
+
+<div id="status" role="status"></div>
+
+<dialog id="manual">
+ <label for="selection" data-t="manual"></label>
+ <textarea id="selection" readonly></textarea>
+ <form method="dialog">
+  <button class="primary" data-t="close"></button>
+ </form>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id)
+
+// All icons are inline SVG paths, with no external dependencies.
+const icons = {
+ mail:'M2 5h20v14H2z M2 6l10 7L22 6',
+ copy:'M9 9h12v12H9z M5 15H3V3h12v2',
+ link:'M10 14l4-4 M9 7l2-2a5.66 5.66 0 0 1 8 8l-2 2 M15 17l-2 2a5.66 5.66 0 0 1-8-8l2-2',
+ pencil:'M3 21l5-1L22 6l-4-4L4 16z M14 6l4 4',
+ reset:'M3 4v6h6 M3 10a9 9 0 1 1 2 8',
+ check:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M8 12l3 3 5-6',
+ flag:'M5 22V4q4-3 8 0t7 0v10q-4 3-8 0t-7 0',
+ bulb:'M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9z M10 21h4',
+ chat:'M3 4h18v13H9l-6 4z M8 10h8',
+ tasks:'M5 4h4V2h6v2h4v18H5z M9 13l2 2 5-6',
+ lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 15v2',
+ play:'M7 4l12 8-12 8z',
+ pause:'M7 5v14M17 5v14'
+}
+
+function icon(el,key) {
+ el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" ' +
+  'stroke="currentColor" stroke-width="2" fill="none" ' +
+  'stroke-linejoin="round" stroke-linecap="round">' +
+  '<path d="' + icons[key] + '"/></svg>'
+}
+
+document.querySelectorAll('[data-icon]').forEach(el =>
+ icon(el,el.dataset.icon)
+)
+
+// English and Japanese interface and message templates.
+const en = {
+ request:'Exchange request',
+ copyRequest:'Copy request',
+ link:'Your project post link',
+ invite:'Merry Shipmas! Want to swap feedback? I’d love to hear what worked and where you got stuck. Reply with your link so I can try yours, too.',
+ placeholder:'[Your project link]',
+ error:'Paste a full http:// or https:// link without login details.',
+ note:'Feedback note',
+ copyNote:'Copy note',
+ worked:'What worked',
+ snag:'What snagged',
+ fix:'One fix',
+ prompts:[
+  'What felt clear or useful?',
+  'Where did you get stuck?',
+  'What change would help?'
+ ],
+ clear:'Clear note',
+ discard:'Clear this note and reset the timer?',
+ reply:'Formatted reply',
+ copyReply:'Copy reply',
+ empty:'Fill in your feedback note to preview your reply.',
+ intro:'Thanks for sharing your project! Here’s what I noticed.',
+ start:'Start',
+ pause:'Pause',
+ resume:'Resume',
+ again:'Restart',
+ rewind:'Reset timer',
+ time:'Time’s up!',
+ gate:'Feedback gate',
+ groups:['Give feedback','Receive feedback','Ship a revision'],
+ saved:'Only checklist progress is saved in this browser.',
+ unsaved:'Storage unavailable. Progress lasts until you close or reload.',
+ reset:'Reset progress',
+ confirm:'Clear all feedback gate checks?',
+ copied:'Copied!',
+ manual:'Select and copy this text manually.',
+ close:'Close',
+ complete:'Feedback gate complete!'
+}
+
+const ja = {
+ request:'交換の呼びかけ',
+ copyRequest:'依頼文をコピー',
+ link:'あなたのプロジェクトの投稿リンク',
+ invite:'メリーシップマス！ フィードバックを交換しませんか？ 私の作品を試して、迷ったところを教えてください。あなたの作品も試したいので、ぜひリンクを返信してください。',
+ placeholder:'［投稿リンク］',
+ error:'ログイン情報を含まない http:// または https:// から始まるリンクを入力してください。',
+ note:'感想メモ',
+ copyNote:'メモをコピー',
+ worked:'よかった点',
+ snag:'つまずいた点',
+ fix:'改善案をひとつ',
+ prompts:[
+  'わかりやすかった点や便利だった点は？',
+  'どこで迷いましたか？',
+  'どう変えると使いやすくなりますか？'
+ ],
+ clear:'メモを消去',
+ discard:'メモを消去してタイマーをリセットしますか？',
+ reply:'返信文',
+ copyReply:'返信をコピー',
+ empty:'メモの各欄に入力すると、返信文が表示されます。',
+ intro:'作品をシェアしていただきありがとうございます！ 実際に試してみた感想です。',
+ start:'開始',
+ pause:'一時停止',
+ resume:'再開',
+ again:'もう一度',
+ rewind:'タイマーをリセット',
+ time:'時間です！',
+ gate:'達成チェック',
+ groups:['感想を送る','感想をもらう','改訂版を公開する'],
+ saved:'チェックの進捗だけをこのブラウザに保存します。',
+ unsaved:'保存できません。ページを閉じるか再読み込みすると進捗が消えます。',
+ reset:'進捗をリセット',
+ confirm:'チェックをすべて外しますか？',
+ copied:'コピーしました！',
+ manual:'テキストを選択してコピーしてください。',
+ close:'閉じる',
+ complete:'すべて達成しました！'
+}
+
+let t = en
+let toast
+
+function say(text) {
+ clearTimeout(toast)
+ $('status').textContent = text
+ toast = setTimeout(() => $('status').textContent = '',2400)
+}
+
+// Only checklist states are persisted.
+const key = 'merryShipmas.feedbackGate.v1'
+let saved = ''
+let available = true
+
+try {
+ saved = localStorage.getItem(key) || ''
+} catch {
+ available = false
+}
+
+const boxes = []
+
+const groups = en.groups.map((name,i) => {
+ const group = document.createElement('div')
+ group.className = 'group'
+ group.append(document.createElement('span'))
+
+ for(let j=0; j<(i===2 ? 1 : 2); j++) {
+  const label = document.createElement('label')
+  const box = document.createElement('input')
+
+  box.type = 'checkbox'
+  box.checked = saved[boxes.length] === '1'
+  boxes.push(box)
+
+  label.append(box)
+  group.append(label)
+  box.onchange = save
+ }
+
+ $('gate').append(group)
+ return group
+})
+
+function gate() {
+ groups.forEach((group,i) => {
+  group.firstChild.textContent = t.groups[i]
+
+  group.querySelectorAll('input').forEach((box,j) =>
+   box.setAttribute('aria-label',t.groups[i]+' '+(j+1))
+  )
+
+  group.classList.toggle(
+   'done',
+   !group.querySelector('input:not(:checked)')
+  )
+ })
+
+ $('gate').classList.toggle('complete',boxes.every(b => b.checked))
+ $('storage').textContent = available ? t.saved : t.unsaved
+}
+
+function save() {
+ try {
+  if(boxes.some(b => b.checked)) {
+   localStorage.setItem(key,boxes.map(b => +b.checked).join(''))
+  } else {
+   localStorage.removeItem(key)
+  }
+  available = true
+ } catch {
+  available = false
+ }
+
+ gate()
+
+ if(boxes.every(b => b.checked)) say(t.complete)
+}
+
+$('reset').onclick = () => {
+ if(confirm(t.confirm)) {
+  boxes.forEach(b => b.checked = false)
+  save()
+  say('')
+ }
+}
+
+// Request generation and live feedback formatting.
+const fields = ['worked','snag','fix']
+let note = ''
+
+function update() {
+ const raw = $('url').value.trim()
+ let valid = false
+
+ try {
+  const url = new URL(raw)
+  valid = /^https?:\/\/[^\s/\\?#]+[^\s\\]*$/i.test(raw)
+   && !url.username
+   && !url.password
+ } catch {}
+
+ $('url').setAttribute('aria-invalid',String(!!raw && !valid))
+ $('err').textContent = raw && !valid ? t.error : ''
+
+ $('invite').textContent = t.invite + '\n'
+ $('post').textContent = valid ? raw : t.placeholder
+ $('copyRequest').disabled = !valid
+
+ const values = fields.map(id => $(id).value.trim())
+ const separator = t === ja ? '：' : ': '
+
+ note = values
+  .map((v,i) => v ? t[fields[i]] + separator + v : '')
+  .filter(Boolean)
+  .join('\n')
+
+ $('copyNote').disabled = !note
+
+ const ready = values.every(Boolean)
+ $('empty').hidden = ready
+ $('copyReply').disabled = !ready
+ $('reply').hidden = !ready
+
+ $('reply').textContent = ready
+  ? t.intro + '\n\n' + values.map((v,i) =>
+     '• ' + t[fields[i]] + separator + v
+    ).join('\n')
+  : ''
+}
+
+for(const id of ['url',...fields]) {
+ $(id).oninput = update
+}
+
+// Clipboard API, legacy local-file support, and manual fallback.
+async function copy(text) {
+ try {
+  await navigator.clipboard.writeText(text)
+ } catch {
+  $('selection').value = text
+  $('manual').showModal()
+  $('selection').select()
+
+  try {
+   if(!document.execCommand('copy')) return
+   $('manual').close()
+  } catch {
+   return
+  }
+ }
+
+ say(t.copied)
+}
+
+$('copyRequest').onclick = () => copy($('message').textContent)
+$('copyNote').onclick = () => copy(note)
+$('copyReply').onclick = () => copy($('reply').textContent)
+
+// Deadline-based countdown remains accurate when tabs are backgrounded.
+const duration = 45000
+let left = duration
+let end = 0
+let interval
+
+function draw() {
+ $('clock').textContent =
+  '00:' + String(Math.ceil(left/1000)).padStart(2,'0')
+
+ $('ring').style.strokeDashoffset = 1-left/duration
+
+ const action = end
+  ? 'pause'
+  : !left
+   ? 'again'
+   : left < duration ? 'resume' : 'start'
+
+ $('start').lastElementChild.textContent = t[action]
+ icon($('start').firstElementChild,end ? 'pause' : 'play')
+}
+
+function tick() {
+ if(!end) return
+
+ left = Math.max(0,Math.min(duration,end-Date.now()))
+
+ if(!left) {
+  stopTimer(0)
+  say(t.time)
+ } else {
+  draw()
+ }
+}
+
+function stopTimer(value) {
+ clearInterval(interval)
+ end = 0
+ left = value
+ draw()
+}
+
+$('start').onclick = () => {
+ if(end) {
+  tick()
+  stopTimer(left)
+  return
+ }
+
+ end = Date.now() + (left || duration)
+ interval = setInterval(tick,200)
+ tick()
+}
+
+document.addEventListener('visibilitychange',tick)
+
+$('rewind').onclick = () => stopTimer(duration)
+
+$('clear').onclick = () => {
+ if(note && !confirm(t.discard)) return
+
+ fields.forEach(id => $(id).value = '')
+ stopTimer(duration)
+ update()
+ $('worked').focus()
+}
+
+// Switching languages preserves the current inputs and timer.
+const languages = document.querySelectorAll('nav button')
+
+function language(lang) {
+ t = lang === 'ja' ? ja : en
+ document.documentElement.lang = lang
+
+ languages.forEach(b =>
+  b.setAttribute('aria-pressed',String(b.lang === lang))
+ )
+
+ document.querySelectorAll('[data-t]').forEach(el =>
+  el.textContent = t[el.dataset.t]
+ )
+
+ fields.forEach((id,i) => $(id).placeholder = t.prompts[i])
+
+ $('rewind').title = t.rewind
+ $('rewind').setAttribute('aria-label',t.rewind)
+
+ say('')
+ gate()
+ draw()
+ update()
+}
+
+languages.forEach(b => b.onclick = () => language(b.lang))
+language('en')
+</script>
+</html>
