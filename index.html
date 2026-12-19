@@ -85,6 +85,8 @@ textarea{height:68px;resize:vertical;min-height:62px}
 #projects li.reviewed{background:#eaf5ef;box-shadow:inset 3px 0 var(--green)}
 #projects .reviewToggle{margin-top:7px;border:1px solid #b8cec3;min-height:32px;font-size:13px;padding:0 10px}
 #projects .reviewToggle[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+#projects .ptest{display:inline-flex;align-items:center;margin-top:7px;border:1px solid #b8cec3;border-radius:9px;min-height:32px;padding:0 10px;font-size:13px;font-weight:650;color:var(--green);text-decoration:none}
+#projects .ptest:hover{background:#eef4ed}
 #gate{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:24px}
 .group{gap:5px;font-weight:600;font-size:14px}
 .group span{margin-right:5px}
@@ -364,6 +366,7 @@ h2{font-size:16px;gap:6px}
  <section id="projects">
   <h2><i data-icon="chat"></i><span data-t="projects"></span></h2>
   <p data-t="projectsNote"></p>
+  <p data-t="projectsOrder"></p>
   <label for="projectSearch" data-t="search"></label>
   <input id="projectSearch" type="search">
   <ul>
@@ -521,6 +524,7 @@ h2{font-size:16px;gap:6px}
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/vUJF_0Qz8Q-VsS3JZEy2V" target="_blank" rel="noopener noreferrer">Ait-native</a>
     <span class="pauthor">Weita Wang</span>
     <span class="pdesc">AI-native version control for agent teams; makes agent deliverables verifiable and traceable.</span>
+    <a class="ptest" href="https://app.merryshipmas.com/ms/feedback/test/ait-native-8c800d" target="_blank" rel="noopener noreferrer" data-t="testInApp"></a>
        <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
@@ -843,6 +847,8 @@ const en = {
  reviewed:'\u2713 Reviewed',
  noResults:'No projects match your search.',
  projectsNote:'Here are all 63 projects posted in the Alook “shipped” channel as of December 18, 2026 (this page’s own post isn’t included). Pick one, leave feedback, and ask for a swap.',
+ testInApp:'Test in the app',
+ projectsOrder:'Projects are listed in the same order as on the board. This page can’t show how many reviews a project has already received — if you’d like to help someone who may still be waiting for a first review, start from the top and work down, marking each project once you’ve reviewed it. Where an in-app test page is known, there’s also a “Test in the app” link.',
  given:'Given',
  received:'Received',
  project:'Project name',
@@ -910,6 +916,8 @@ const ja = {
  reviewed:'✓ 感想済み',
  noResults:'検索に一致するプロジェクトがありません。',
  projectsNote:'2026年12月18日時点でAlookの「shipped」チャンネルに投稿されたプロジェクト全63件の一覧です（このページ自身の投稿は載せていません）。気になるものを選んで感想を送り、交換をお願いしてみてください。',
+ testInApp:'アプリでテスト',
+ projectsOrder:'並び順は掲示板と同じです。各プロジェクトがすでに何件の感想をもらっているかは、このページでは分かりません。まだ最初の感想を待っているかもしれない人を助けたいときは、上から順に取り組んで、感想を送ったものに感想済みマークを付けてください。アプリ内のテストページが判明しているプロジェクトには、「アプリでテスト」のリンクも付けています。',
  given:'送信',
  received:'受信',
  project:'プロジェクト名',
