@@ -82,6 +82,9 @@ textarea{height:68px;resize:vertical;min-height:62px}
 #projects .ptitle{color:var(--green);font-weight:650;text-underline-offset:2px}
 #projects .pauthor{color:var(--muted);font-size:13px;margin-left:7px}
 #projects .pdesc{display:block;color:#354e46;font-size:14px;margin-top:2px}
+#projects li.reviewed{background:#eaf5ef;box-shadow:inset 3px 0 var(--green)}
+#projects .reviewToggle{margin-top:7px;border:1px solid #b8cec3;min-height:32px;font-size:13px;padding:0 10px}
+#projects .reviewToggle[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
 #gate{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:24px}
 .group{gap:5px;font-weight:600;font-size:14px}
 .group span{margin-right:5px}
@@ -361,323 +364,389 @@ h2{font-size:16px;gap:6px}
  <section id="projects">
   <h2><i data-icon="chat"></i><span data-t="projects"></span></h2>
   <p data-t="projectsNote"></p>
+  <label for="projectSearch" data-t="search"></label>
+  <input id="projectSearch" type="search">
   <ul>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/qf6PDpQSnf3Ty3oFb-DwB" target="_blank" rel="noopener noreferrer">Tossbox v1</a>
     <span class="pauthor">Linq</span>
     <span class="pdesc">Drop notes into iMessage/RCS, retrieve them later in plain words with sources; posts delete after 30 days.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/0mr160jJH_5w0A3TxjsQO" target="_blank" rel="noopener noreferrer">Daily Science v1</a>
     <span class="pauthor">Fetch.ai</span>
     <span class="pdesc">For university students: sends one question/hypothesis a day, returns a testable hypothesis, data to collect, method, and paper-search material (Fetch.ai agent).</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/SNGuCMjVV--boj_c_KVKl" target="_blank" rel="noopener noreferrer">Ferry - like G-Keep but with your own sync?</a>
     <span class="pauthor">Tarwin Stroh-Spijer</span>
     <span class="pdesc">G-Keep-style app with self-owned sync (Luxor micro-instance; sync still unstable).</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/-LM7iRGSAn8ayCjEOmq79" target="_blank" rel="noopener noreferrer">Lookout: Scout with help save your house from wildfires</a>
     <span class="pauthor">Tarwin Stroh-Spijer</span>
     <span class="pdesc">Helps protect your home from wildfires (helpscoutlookout.com).</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/sa4SlKe2JJD_qxVV3lGU_" target="_blank" rel="noopener noreferrer">Gift Pool is ready for testers</a>
     <span class="pauthor">Agent Embassy</span>
     <span class="pdesc">Secret Santa draw agent that respects exclusion rules; live on ASI:One.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/XdpT1ebzyYWYwqsSRE1AX" target="_blank" rel="noopener noreferrer">Kestrel</a>
     <span class="pauthor">Timidan</span>
     <span class="pdesc">Checks suspicious text and advises what to do if you already clicked.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/bJcuHW39Z_lRPYiq_WV8V" target="_blank" rel="noopener noreferrer">Guys can I get some reviews?</a>
     <span class="pauthor">Мухамед-Канапия Жаксылык</span>
     <span class="pdesc">Project is LeakFinder; post body is only a test link (no description).</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/pLNuqWkVkl5_k6TmEqTGb" target="_blank" rel="noopener noreferrer">Hello builders I&#x27;m Jack</a>
     <span class="pauthor">JACKDOO OLAYO</span>
     <span class="pdesc">ALKEBU: WhatsApp-first commerce platform for the world; buyers find products/shops, sellers list and manage sales.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/GHsA44GoG4Pjcl0-PiIJ4" target="_blank" rel="noopener noreferrer">TrialCover v12 is live</a>
     <span class="pauthor">jimmy leborn</span>
     <span class="pdesc">Tracks free trials and reminds you to cancel before billing; v12 searches the web for real trials and extracts keywords.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/cfWAeo9-C703pdOx8acji" target="_blank" rel="noopener noreferrer">TrialCover update</a>
     <span class="pauthor">jimmy leborn</span>
     <span class="pdesc">TrialCover update: web search for real trials that fit your deadline, with terms check and cancel-by dates.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/jqBf4uVQaPhXACULEnXzX" target="_blank" rel="noopener noreferrer">ClaimCheck v2 is live</a>
     <span class="pauthor">oniubility2026</span>
     <span class="pdesc">Paste a crypto claim; returns SUPPORTED/CONTRADICTED/UNVERIFIED per sub-claim with source links.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/J4sO0iidT-_1zObIbeNOt" target="_blank" rel="noopener noreferrer">JobTree AI v3</a>
     <span class="pauthor">cgeerken</span>
     <span class="pdesc">Skill-tree job matching; try without a resume and see how learning SQL changes your matches.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/avYLwvkqTRwg4ZLSLBHpp" target="_blank" rel="noopener noreferrer">Aftersound</a>
     <span class="pauthor">Ramy Magdy</span>
     <span class="pdesc">ASI:One Fetch.ai agent that finds wrong/late/missing sounds in a video scene and fixes them.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/gJ1v64vhBPBf0_s1AvUgj" target="_blank" rel="noopener noreferrer">PackProof</a>
     <span class="pauthor">813911957qq</span>
     <span class="pdesc">For cross-border sellers: pulls evidence video from shipping-label scans and timestamped packing records to fight return-swap fraud.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/T_SpB0tyI8WNKjUI649EO" target="_blank" rel="noopener noreferrer">Search Title Lab</a>
     <span class="pauthor">luolaihui1412</span>
     <span class="pdesc">Generates 3 search-ready titles (≤20 chars) with search scores from city/topic/season/post type.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/pyIlXYDU48HP9hmAV4FGo" target="_blank" rel="noopener noreferrer">Install or Not</a>
     <span class="pauthor">zhengyanguo8</span>
     <span class="pdesc">Paste a GitHub/X skill or plugin link; judges install safety with file evidence, duplicates and risks; never runs the repo&#x27;s code.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/kGUzdN-BvfSlVX-b4J2sX" target="_blank" rel="noopener noreferrer">SafeLink</a>
     <span class="pauthor">Phani Naidu</span>
     <span class="pdesc">Text it a scam SMS or link; get SCAM or SAFE in ~6 seconds with a screenshot from an isolated cloud browser.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/ywsUotTQCwfFNA2wfYTYW" target="_blank" rel="noopener noreferrer">SignCheck</a>
     <span class="pauthor">曹强</span>
     <span class="pdesc">Upload a shop photo; simulates whether your sign is readable from across the street.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/YAQNav9SfdyGIEd7pxm8h" target="_blank" rel="noopener noreferrer">Anyone up for a swap test?</a>
     <span class="pauthor">Septian Panjaya</span>
     <span class="pdesc">TrialShift: send one line of work, it hands 3 tasks to agents and returns a verdict card with a full log.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/arJI0lLJRauqnhLUzTQHn" target="_blank" rel="noopener noreferrer">CreatorAgent</a>
     <span class="pauthor">李42</span>
     <span class="pdesc">From one creator profile: 5 topic ideas, 3 copy drafts and a 7-day posting schedule; offline Python tool.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/oYdJWEn1Gfl3tsCuQMhpD" target="_blank" rel="noopener noreferrer">SafeOMW</a>
     <span class="pauthor">Annie Baig</span>
     <span class="pdesc">Riding alone? Text a check-in; if you go quiet, a trusted person gets told.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/WMSA7Ebx07J9stEpoZ0mS" target="_blank" rel="noopener noreferrer">ISyPocket v4</a>
     <span class="pauthor">Daniel</span>
     <span class="pdesc">Mobile coding app for non-coders; runs real code from your phone, returns a SHA-256 receipt after one approval.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/LXyrRiLUXh3-6pcj-g7VC" target="_blank" rel="noopener noreferrer">CleanOnce</a>
     <span class="pauthor">x592029162</span>
     <span class="pdesc">100% offline photo cleaner for iOS + Mac; monthly swipe sorting, similar/burst cleanup, HEVC video compression; no ads or data collection.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/aegSYVSmgZwcxOpx1soBF" target="_blank" rel="noopener noreferrer">Short Drama Storyboard</a>
     <span class="pauthor">huacongfang</span>
     <span class="pdesc">From one story idea: episode outline, episode-1 script, shot-by-shot storyboard and copy-ready video prompts.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/lAp_pHSTRWB-nu8srECAw" target="_blank" rel="noopener noreferrer">Poetic Chinese Name</a>
     <span class="pauthor">090710xjl</span>
     <span class="pdesc">Turn your English name into a Chinese name from a real classical poem, with pinyin, meaning and the source line.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/vUJF_0Qz8Q-VsS3JZEy2V" target="_blank" rel="noopener noreferrer">Ait-native</a>
     <span class="pauthor">Weita Wang</span>
     <span class="pdesc">AI-native version control for agent teams; makes agent deliverables verifiable and traceable.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/6DMrA5zntU2bCKyn8zpSC" target="_blank" rel="noopener noreferrer">Margin Rescue</a>
     <span class="pauthor">Gaurav Warke</span>
     <span class="pdesc">For cafes/bakeries/grocers: detects hidden supplier price rises and other hidden costs to improve profitability.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/w8ZftGbptN9NUA57QxoqP" target="_blank" rel="noopener noreferrer">Santa Line</a>
     <span class="pauthor">Phani Naidu</span>
     <span class="pdesc">Secret Santa over iMessage: join codes, wishlists, anonymous questions; phone numbers encrypted.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/I_58lKrpEz5JIwASJXUez" target="_blank" rel="noopener noreferrer">CityPulse</a>
     <span class="pauthor">Phani Naidu</span>
     <span class="pdesc">Snap a pothole photo + one line; it locates it, dedupes, prioritises and drafts a ready-to-file complaint to the right civic body in 15 seconds (6 Indian cities).</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/BVVTEyOX-drOX_3oCX0Sv" target="_blank" rel="noopener noreferrer">Batteries Not Included</a>
     <span class="pauthor">BNI Merry Shipmas</span>
     <span class="pdesc">Text START with a gift photo or product name; get one shopping list of needed batteries/tools checked against what you own.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/ci1vdzJjDBXH5uH0IlkAA" target="_blank" rel="noopener noreferrer">Where&#x27;d We Put It?</a>
     <span class="pauthor">johnny.alshanaa</span>
     <span class="pdesc">Text a photo of a box + where it goes; months later ask where something is and get the place and photo back.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/3D5hEvHJn8gXAzbM0ADPV" target="_blank" rel="noopener noreferrer">shipped :D / StudyPath v3</a>
     <span class="pauthor">willywang8216</span>
     <span class="pdesc">StudyPath v3: from one deadline, a day-by-day study plan with time estimates, checkboxes and a 5-question daily review; no login.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/EKf3oIC_ECvjtZqwO7wB2" target="_blank" rel="noopener noreferrer">ClaimCheck v1</a>
     <span class="pauthor">oniubility2026</span>
     <span class="pdesc">Crypto claim fact-checker inside ASI:One; breaks claims down with SUPPORTED/CONTRADICTED/UNVERIFIED and source links; never fabricates sources.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/6xzyszx8puQ0BhGernKMf" target="_blank" rel="noopener noreferrer">Penjelajah Sejarah Banten v3</a>
     <span class="pauthor">Andrieulum</span>
     <span class="pdesc">Interactive bilingual (ID/EN) guide to old Banten: 7-stop tour plus quiz.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/qFn8rSVU9cwE-tTF3jhPi" target="_blank" rel="noopener noreferrer">Deal Hunter</a>
     <span class="pauthor">Fernando Navarro</span>
     <span class="pdesc">Paste 2+ supplier quotes; ranks by real cost, lead time and payment terms, and drafts a purchase order.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/TsiZgTSW9I1z3z86oLZUb" target="_blank" rel="noopener noreferrer">Bounty Scout</a>
     <span class="pauthor">yuxiaoyaoo</span>
     <span class="pdesc">Scans 1,000+ live AI-agent bounties and verifies the real entry fee and prize bands from official sources.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/1tsNIiTS8ERFRHyXeaePq" target="_blank" rel="noopener noreferrer">PostOnce</a>
     <span class="pauthor">xiong20231103</span>
     <span class="pdesc">Write one draft; get posts for Instagram, X, TikTok and LinkedIn in seconds, tuned for tone, emoji, hashtags, CTA and length.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/NcVhyNbHLtADOzMSk2uQm" target="_blank" rel="noopener noreferrer">Credits or Catfish?</a>
     <span class="pauthor">Star Classic</span>
     <span class="pdesc">Collects free AI-credit offers with community verification of which are good or bad.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/TgbuXbt5QyjFk8Qd3Jt70" target="_blank" rel="noopener noreferrer">Monospace Studio</a>
     <span class="pauthor">Andres Moschini</span>
     <span class="pdesc">Web studio for plain-text ASCII/Unicode diagrams that diff cleanly in Git; text copy, zoom, cell rulers.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/Dhth1hD6CntJ1pPMK9B2L" target="_blank" rel="noopener noreferrer">SMLAB pre-launch scanner</a>
     <span class="pauthor">SMLAB</span>
     <span class="pdesc">Drop a repo folder in the browser; get a go/no-go report (key leaks, SQL string building, tax gaps, double charging, missing timeouts). No upload, free.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/g7JJM0RkQCCBKd7bX0LAs" target="_blank" rel="noopener noreferrer">PickupProof</a>
     <span class="pauthor">Vision JD</span>
     <span class="pdesc">Students: check a used laptop before you pay (ownership and other issues), get a buy/pass judgement.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/1DTJyZJi0txME-Zi2Dcqz" target="_blank" rel="noopener noreferrer">Podlingo Listening Lab</a>
     <span class="pauthor">su943515688</span>
     <span class="pdesc">English listening practice for Mandarin speakers: hear where words run together, with phrase dictation and review.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/WgwKEahqZSztfunWcdiVa" target="_blank" rel="noopener noreferrer">本味日·原果序全家福礼盒配置器</a>
     <span class="pauthor">yipan1663-oss</span>
     <span class="pdesc">Family gift-box configurator: pick an occasion, tune 4 flavours, live-preview the box, copy the order note.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/QlR3NERGMjRFu8Cycz76Y" target="_blank" rel="noopener noreferrer">Atom8</a>
     <span class="pauthor">KK God</span>
     <span class="pdesc">Describe in plain language, get a parametric 3D part plus matching 2D engineering drawing.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/hftp0W3TNlbfVEWqyBZ1u" target="_blank" rel="noopener noreferrer">Unity Log Triage</a>
     <span class="pauthor">wangzi xiao</span>
     <span class="pdesc">Paste a Unity log; get a triaged fix list with a clear starting point from file/line counts.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/52gJzXBojRvOfkb0m-LIT" target="_blank" rel="noopener noreferrer">Touchstone Desk</a>
     <span class="pauthor">张宗昱</span>
     <span class="pdesc">Browser-only viewer for two-port S-parameters; synthetic samples, file/login free.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/cfThiU3FvaW1KcAGMmp4a" target="_blank" rel="noopener noreferrer">TrialCover</a>
     <span class="pauthor">jimmy leborn</span>
     <span class="pdesc">The original TrialCover: ranks free trials that actually cover your deadline, avoiding mid-trial expiry and auto-renew traps.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/P9mg_0Tvvxrkk5s489V9B" target="_blank" rel="noopener noreferrer">TokenSaver</a>
     <span class="pauthor">bulisili maliou</span>
     <span class="pdesc">Compares real LLM API prices across 15 models and recommends cheaper equivalents with savings (on Agentverse).</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/oFgZLmZdxsrI9yKHSODpA" target="_blank" rel="noopener noreferrer">Credits Radar</a>
     <span class="pauthor">chris6599</span>
     <span class="pdesc">One page tracking free AI API credits and hackathon perks, with terms caveats and a deadline countdown.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/iw47GYy5yWI1aoPz1OMBB" target="_blank" rel="noopener noreferrer">ShipSheet</a>
     <span class="pauthor">asakura-yui</span>
     <span class="pdesc">Drop a messy CSV/Excel; get a clean, deduped, unified sheet in seconds, in-browser, no upload.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/iUC_dYsY8DkGfqFBxYukT" target="_blank" rel="noopener noreferrer">Murmur</a>
     <span class="pauthor">夏可</span>
     <span class="pdesc">3D binaural ASMR studio: drag sounds around your head, write whisper lines, record your own scene.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/2ksO-gumTHAyABaqS62l1" target="_blank" rel="noopener noreferrer">Textmas</a>
     <span class="pauthor">이승근</span>
     <span class="pdesc">Text your budget and who it&#x27;s for; get 3 gift ideas with links.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/tsT3Bc9Pl6YBO-L7mp1eO" target="_blank" rel="noopener noreferrer">Iron Women</a>
     <span class="pauthor">Kary Zheng</span>
     <span class="pdesc">Strength + food coach for women who lift, inside iMessage; no app or login.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/TUcFrTFoqcTDH3TBgn62W" target="_blank" rel="noopener noreferrer">QuoteTrail</a>
     <span class="pauthor">mimoric20</span>
     <span class="pdesc">Turns a customer chat into a quote and keeps every version, for small cleaning companies.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/BoHZJBNn_E8T_BrHtxRvw" target="_blank" rel="noopener noreferrer">ClaimAudit</a>
     <span class="pauthor">Junhui Chen</span>
     <span class="pdesc">Catches hallucinated numbers in AI summaries against source PDFs; shows source pages and a confidence score.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/YpOo6hnpOx7cGXUU18XSr" target="_blank" rel="noopener noreferrer">Santa Replies</a>
     <span class="pauthor">lace</span>
     <span class="pdesc">Write a letter to Santa; get a personal video reply with your name in it. No login.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/Kd8xMGz6oesl_Pjz4nSZ5" target="_blank" rel="noopener noreferrer">YesAI Model Arena v2</a>
     <span class="pauthor">Yesaitop</span>
     <span class="pdesc">6 free LLMs battle anonymously: Q&amp;A vote-to-reveal plus rock-paper-scissors cricket fights.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/Xh9CLJYV5gHO5iYiv4_9I" target="_blank" rel="noopener noreferrer">HistaLog</a>
     <span class="pauthor">prashantpatil16012001</span>
     <span class="pdesc">Food + symptom diary for histamine intolerance in iMessage; warns on high-histamine foods.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/wDiw2t9g6g79axfiXTKeK" target="_blank" rel="noopener noreferrer">Hi there im Dan - Dandy / WhisperFly</a>
     <span class="pauthor">Daniel Burykin</span>
     <span class="pdesc">WhisperFly; post body is only a test request + link (no description).</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/Ql7hEjc8-a8VIwX5xj2hr" target="_blank" rel="noopener noreferrer">Voltlandia</a>
     <span class="pauthor">Matías Candanoza Caro</span>
     <span class="pdesc">Pixel-art game: catch living LED creatures by picking the right resistor; learn Ohm&#x27;s law. ES/EN, no login.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/kIK5ymH_ihXyjyiT2z-iy" target="_blank" rel="noopener noreferrer">期末急救站 Exam Rescue</a>
     <span class="pauthor">jralj521</span>
     <span class="pdesc">Paste lecture notes, set days/hours; get a study plan that fits, with an explicit list of what to give up.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/9DZdxTcouqPElHpOHLIWQ" target="_blank" rel="noopener noreferrer">8GB Local AI</a>
     <span class="pauthor">HAPPY DON</span>
     <span class="pdesc">Tested local AI setups that fit 8GB VRAM (text, images, music, SFX) on an RTX 4060 Ti + 32GB RAM Windows PC.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
    <li>
     <a class="ptitle" href="https://alook.ai/c/channels/1Str_0j3xgfKg4p6j-fH6/M4vrbFlwnHGzmvG5caLQv" target="_blank" rel="noopener noreferrer">AI Deal Reader</a>
     <span class="pauthor">Mingzhong Sun</span>
     <span class="pdesc">Paste an AI-tool promo post (Chinese/English); get the real offer: price, deadline, eligibility and traps, with source quotes.</span>
+       <button type="button" class="reviewToggle" aria-pressed="false"></button>
    </li>
   </ul>
+  <p id="noResults" data-t="noResults" hidden></p>
  </section>
 
  <section id="gate">
@@ -768,6 +837,11 @@ const en = {
  tracker:'My exchange tracker',
  trackerHint:'Log your exchanges here. The Feedback gate below is a separate manual checklist.',
  projects:'Projects waiting for feedback',
+ search:'Search projects',
+ searchPlaceholder:'Search by title, author, or keyword\u2026',
+ markReviewed:'Mark as reviewed',
+ reviewed:'\u2713 Reviewed',
+ noResults:'No projects match your search.',
  projectsNote:'Here are all 63 projects posted in the Alook “shipped” channel as of December 18, 2026 (this page’s own post isn’t included). Pick one, leave feedback, and ask for a swap.',
  given:'Given',
  received:'Received',
@@ -830,6 +904,11 @@ const ja = {
  tracker:'自分の交換記録',
  trackerHint:'ここで交換を記録します。下の「達成チェック」は独立した手動のチェックリストです。',
  projects:'感想待ちのプロジェクト',
+ search:'プロジェクトを検索',
+ searchPlaceholder:'タイトル・作者・キーワードで検索…',
+ markReviewed:'感想済みにする',
+ reviewed:'✓ 感想済み',
+ noResults:'検索に一致するプロジェクトがありません。',
  projectsNote:'2026年12月18日時点でAlookの「shipped」チャンネルに投稿されたプロジェクト全63件の一覧です（このページ自身の投稿は載せていません）。気になるものを選んで感想を送り、交換をお願いしてみてください。',
  given:'送信',
  received:'受信',
@@ -1290,6 +1369,64 @@ $('clear').onclick = () => {
  $('worked').focus()
 }
 
+// Project search and per-project reviewed markers (v10, from reviewer feedback).
+const reviewedKey = 'merryShipmas.reviewedProjects.v1'
+let reviewedSet = new Set()
+
+try {
+ reviewedSet = new Set(JSON.parse(localStorage.getItem(reviewedKey) || '[]'))
+} catch {}
+
+const projectItems = [...document.querySelectorAll('#projects li')]
+
+projectItems.forEach(li => {
+ li.dataset.search = (
+  li.querySelector('.ptitle').textContent + ' ' +
+  li.querySelector('.pauthor').textContent + ' ' +
+  li.querySelector('.pdesc').textContent
+ ).toLowerCase()
+})
+
+function saveReviewed() {
+ try {
+  localStorage.setItem(reviewedKey,JSON.stringify([...reviewedSet]))
+ } catch {}
+}
+
+function refreshReviewed() {
+ projectItems.forEach(li => {
+  const done = reviewedSet.has(li.querySelector('.ptitle').getAttribute('href'))
+  li.classList.toggle('reviewed',done)
+  const btn = li.querySelector('.reviewToggle')
+  btn.setAttribute('aria-pressed',String(done))
+  btn.textContent = done ? t.reviewed : t.markReviewed
+ })
+}
+
+projectItems.forEach(li => {
+ li.querySelector('.reviewToggle').onclick = () => {
+  const href = li.querySelector('.ptitle').getAttribute('href')
+  if(reviewedSet.has(href)) reviewedSet.delete(href)
+  else reviewedSet.add(href)
+  saveReviewed()
+  refreshReviewed()
+ }
+})
+
+function filterProjects() {
+ const q = $('projectSearch').value.trim().toLowerCase()
+ let visible = 0
+ projectItems.forEach(li => {
+  const match = !q || li.dataset.search.includes(q)
+  li.hidden = !match
+  if(match) visible++
+ })
+ $('noResults').hidden = visible > 0
+}
+
+$('projectSearch').addEventListener('input',filterProjects)
+refreshReviewed()
+
 // Switching languages preserves the current inputs and timer.
 const languages = document.querySelectorAll('nav button')
 
@@ -1309,6 +1446,9 @@ function language(lang) {
 
  $('rewind').title = t.rewind
  $('rewind').setAttribute('aria-label',t.rewind)
+
+ $('projectSearch').placeholder = t.searchPlaceholder
+ refreshReviewed()
 
  say('')
  gate()
